@@ -1,13 +1,18 @@
 <template>
   <v-navigation-drawer
     app
+    v-model="drawer"
     class="vxg-side"
     :style="drawerStyle"
     :disable-resize-watcher="fixedSidePanel"
     :permanent="fixedSidePanel"
     :disable-route-watcher="fixedSidePanel"
+    touchless
+    fixed
+
 
 >
+
 
     
 
@@ -134,6 +139,8 @@ export default {
       menuViewIndex: null,
       menuView: null,
       roomName: '',
+      fixedSidePanel: true,
+      drawer: true,
     }
   },
 
@@ -220,9 +227,7 @@ export default {
     drawerStyle() {
       return {width: "282px"} // 250 px
     },
-    fixedSidePanel() {
-      return true;
-    },
+
     custom () {
       return this.$model.main.ux.custom
     },
@@ -237,6 +242,14 @@ export default {
   },
 
   methods: {
+    preventDrawerCollapse() {
+      this.drawer = true; // Keep the drawer open during drag
+    },
+    handleMapInteraction() {
+      // Prevent drawer from collapsing
+      this.preventDrawerCollapse();
+    },
+
     moveRoute(menuView) {
       let path = this.$route.name
       
