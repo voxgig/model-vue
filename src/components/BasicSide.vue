@@ -3,6 +3,7 @@
     app
     class="vxg-side"
     :style="drawerStyle"
+    disable-resize-watcher
     >
     <v-sheet style="display: flex; flex-direction: column; height:100%;">
       <div style="display: flex; justify-content: space-between;">

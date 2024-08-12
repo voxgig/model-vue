@@ -160,7 +160,7 @@
   
     </div>
     <v-toolbar flat>
-      <v-btn outlined @click="closeItem">Cancel</v-btn>
+      <v-btn outlined @click="closeItem">Cancel Like!</v-btn>
       <v-spacer />
       <v-btn outlined @click="remove.dialog = true" v-if="allow('edit')">Remove</v-btn>
       <div style="padding: 5px;"></div>
@@ -325,6 +325,7 @@ export default {
     },
 
     fields () {
+      console.log('fields', this.spec.edit.layout.order)
       try {
         let fds = []
         let fns = this.spec.edit.layout.order.split(/,/)
