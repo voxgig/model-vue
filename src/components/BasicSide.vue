@@ -3,18 +3,14 @@
     app
     class="vxg-side"
     :style="drawerStyle"
-    disable-resize-watcher
+    disable-resize-watcher="true"
+    :mobile-break-point="10000"  
+
     >
     <v-sheet style="display: flex; flex-direction: column; height:100%;">
       <div style="display: flex; justify-content: space-between;">
         <div style="" v-html="logo"></div>
 
-        <v-icon
-          large
-          @click="closeDrawer"
-          style="width:48px;"
-          dark
-          >mdi-chevron-left</v-icon>
       </div>
 
       <v-btn-toggle class="vxg-toggle" 
