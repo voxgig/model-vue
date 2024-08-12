@@ -3,14 +3,30 @@
     app
     class="vxg-side"
     :style="drawerStyle"
-    :disable-resize-watcher="true" 
+    disable-resize-watcher="true" 
     :mobile-break-point="10000"
+    permanent
+    disable-route-watcher
 
     >
+
     <v-sheet style="display: flex; flex-direction: column; height:100%;">
       <div style="display: flex; justify-content: space-between;">
         <div style="" v-html="logo"></div>
 
+
+        <v-btn
+          icon
+          @click="openDrawer"
+          >
+          <v-icon>mdi-menu</v-icon>
+        </v-btn>
+        <v-btn
+          icon
+          @click="closeDrawer"
+          >
+          <v-icon>mdi-close</v-icon>
+        </v-btn>
       </div>
 
       <v-btn-toggle class="vxg-toggle" 
@@ -260,10 +276,10 @@ export default {
       return out
     },
     openDrawer() {
-     // this.$store.dispatch('set_cmp_flags',{name:'BasicSide', flags:{show:true}})
+     this.$store.dispatch('set_cmp_flags',{name:'BasicSide', flags:{show:true}})
     },
     closeDrawer() {
-     // this.$store.dispatch('set_cmp_flags',{name:'BasicSide', flags:{show:false}})
+     this.$store.dispatch('set_cmp_flags',{name:'BasicSide', flags:{show:false}})
     },
     action(name) {
       this.$emit('action', name)
