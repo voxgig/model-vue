@@ -3,8 +3,8 @@
     app
     class="vxg-side"
     :style="drawerStyle"
-    disable-resize-watcher="true"
-    :mobile-break-point="10000"  
+    :disable-resize-watcher="true" 
+    :mobile-break-point="10000"
 
     >
     <v-sheet style="display: flex; flex-direction: column; height:100%;">
@@ -320,5 +320,9 @@ a.vxg-router-link {
 .vxg-side-open {
     width: 48px;
     height: 48px;
+}
+
+.vxg-side.v-navigation-drawer {
+  width: 200px !important; /* Adjust this value to your desired width */
 }
 </style>
