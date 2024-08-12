@@ -260,10 +260,10 @@ export default {
       return out
     },
     openDrawer() {
-      this.$store.dispatch('set_cmp_flags',{name:'BasicSide', flags:{show:true}})
+     // this.$store.dispatch('set_cmp_flags',{name:'BasicSide', flags:{show:true}})
     },
     closeDrawer() {
-      this.$store.dispatch('set_cmp_flags',{name:'BasicSide', flags:{show:false}})
+     // this.$store.dispatch('set_cmp_flags',{name:'BasicSide', flags:{show:false}})
     },
     action(name) {
       this.$emit('action', name)
@@ -275,6 +275,8 @@ export default {
 
 
 <style lang="scss">
+
+
 nav.vxg-side {
     background-color: rgb(var(--vxg-cb1)) !important;
 
