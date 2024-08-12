@@ -1,6 +1,6 @@
 {
   "name": "@plantquest/model-vue",
-  "version": "0.16.6",
+  "version": "0.16.10",
   "main": "./dist/Vxg.umd.js",
   "scripts": {
     "serve": "vue-cli-service serve",
@@ -48,7 +48,6 @@
     "eslint-plugin-prettier": "3",
     "eslint-plugin-vue": "7.18.0",
     "expect": "27.2.4",
-    "fibers": "5.0.0",
     "gubu": "4.0.0",
     "jsdom": "17.0.0",
     "jsdom-global": "3.0.2",

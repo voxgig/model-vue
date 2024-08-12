@@ -3,13 +3,14 @@
     app
     class="vxg-side"
     :style="drawerStyle"
-    disable-resize-watcher=true
-    permanent=true
-    disable-route-watcher=true
+    :disable-resize-watcher="fixedSidePanel"
+    :permanent="fixedSidePanel"
+    :disable-route-watcher="fixedSidePanel"
 
 >
 
     
+
 
     <v-sheet style="display: flex; flex-direction: column; height:100%;">
       <div style="display: flex; justify-content: space-between;">
@@ -219,6 +220,9 @@ export default {
     drawerStyle() {
       return {width: "282px"} // 250 px
     },
+    fixedSidePanel() {
+      return true;
+    },
     custom () {
       return this.$model.main.ux.custom
     },
@@ -297,6 +301,7 @@ export default {
 
 nav.vxg-side {
     background-color: rgb(var(--vxg-cb1)) !important;
+    min-width: 300px;
 
     .v-sheet {
         background-color: rgb(var(--vxg-cb1)) !important;
@@ -342,7 +347,5 @@ a.vxg-router-link {
     height: 48px;
 }
 
-.vxg-side.v-navigation-drawer {
-  width: 200px !important; /* Adjust this value to your desired width */
-}
+
 </style>
