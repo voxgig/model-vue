@@ -19,7 +19,7 @@ const config_defaults = {}
 
 const util = {}
 
-console.log('VXG 01')
+console.log('VXG 012')
 
 class Vxg {
   constructor(config) {

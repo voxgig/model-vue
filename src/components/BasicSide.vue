@@ -3,12 +3,13 @@
     app
     class="vxg-side"
     :style="drawerStyle"
-    disable-resize-watcher="true" 
-    :mobile-break-point="10000"
-    permanent
-    disable-route-watcher
+    disable-resize-watcher=true
+    permanent=true
+    disable-route-watcher=true
 
-    >
+>
+
+    
 
     <v-sheet style="display: flex; flex-direction: column; height:100%;">
       <div style="display: flex; justify-content: space-between;">
@@ -194,6 +195,7 @@ export default {
   
   computed: {
     menu () {
+
       let active_item_code = this.$route.meta.view
 
       let ux_items = []
