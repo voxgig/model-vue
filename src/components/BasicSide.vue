@@ -1,15 +1,14 @@
 <template>
   <v-navigation-drawer
     app
-    v-model="drawer"
+    fixed
+    v-model="$store.state.drawer"
     class="vxg-side"
     :style="drawerStyle"
     :disable-resize-watcher="fixedSidePanel"
     :permanent="fixedSidePanel"
     :disable-route-watcher="fixedSidePanel"
-    touchless
-    fixed
-
+    @mousedown.native="preventDrawerCollapse"
 
 >
 
@@ -356,9 +355,12 @@ a.vxg-router-link {
 
 }
 .vxg-side-open {
-    width: 48px;
+    width: 288px;
     height: 48px;
 }
 
+.v-navigation-drawer--close {
+  visibility: visible;
+}
 
 </style>
