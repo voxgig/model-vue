@@ -358,7 +358,9 @@ a.vxg-router-link {
 .vxg-side-open {
     width: 288px;
     height: 48px;
-    transform: translateX(0%)
+    transform: translateX(0%);
+    visibility: visible;
+ 
 }
 
 .v-navigation-drawer--close {
@@ -368,7 +370,8 @@ a.vxg-router-link {
 
 .v-navigation-drawer--fixed {
   visibility: visible;
-  transform: translateX(0%)
+  transform: translateX(0%);
+  margin-right:55px;
 }
 
 </style>
