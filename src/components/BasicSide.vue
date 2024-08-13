@@ -224,7 +224,8 @@ export default {
     },
 
     drawerStyle() {
-      return {width: "282px"} // 250 px
+      return {width: "282px", transform: "translateX(0%)", } // 250 px\
+      
     },
 
     custom () {
@@ -357,10 +358,17 @@ a.vxg-router-link {
 .vxg-side-open {
     width: 288px;
     height: 48px;
+    transform: translateX(0%)
 }
 
 .v-navigation-drawer--close {
   visibility: visible;
+  transform: translateX(0%)
+}
+
+.v-navigation-drawer--fixed {
+  visibility: visible;
+  transform: translateX(0%)
 }
 
 </style>

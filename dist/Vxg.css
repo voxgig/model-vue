@@ -61,9 +61,18 @@ a.vxg-router-link.router-link-active .v-icon {
 .vxg-side-open {
   width: 288px;
   height: 48px;
+  -webkit-transform: translateX(0%);
+          transform: translateX(0%);
 }
 .v-navigation-drawer--close {
   visibility: visible;
+  -webkit-transform: translateX(0%);
+          transform: translateX(0%);
+}
+.v-navigation-drawer--fixed {
+  visibility: visible;
+  -webkit-transform: translateX(0%);
+          transform: translateX(0%);
 }
 .vxg-form-field {
   text-align: right;
