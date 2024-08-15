@@ -160,11 +160,11 @@
   
     </div>
     <v-toolbar flat>
-      <v-btn outlined @click="closeItem">Cancel</v-btn>
+      <v-btn outlined @click="closeItem">Cancel!</v-btn>
       <v-spacer />
       <v-btn outlined @click="remove.dialog = true" v-if="allow('edit')">Remove</v-btn>
       <div style="padding: 5px;"></div>
-      <v-btn outlined @click="saveItem" v-if="allow('edit')">Save</v-btn>
+      <v-btn outlined @click="saveItem" v-if="allow('edit')">Save!!</v-btn>
     </v-toolbar>
   </div>
 </div>
@@ -414,7 +414,14 @@ export default {
     },
 
     saveItem () {
-      this.$store.dispatch('save_'+this.spec.ent.store_name, this.item)
+      console.log('Saving Item: ', this.item, ' Here: ', this.spec.ent.store_name)
+      // TODO, if ent is user, then register the user
+      if(this.spec.ent.store_name.includes('user')) {
+        this.$store.dispatch('register_user', this.item)
+      }
+      else {
+        this.$store.dispatch('save_'+this.spec.ent.store_name, this.item)
+      }
       this.show.table = true
       this.show.item = false
     },
