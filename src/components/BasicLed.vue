@@ -419,6 +419,9 @@ export default {
       // TODO, if ent is user, then register the user
       if(this.spec.ent.store_name.includes('user')) {
         this.$store.dispatch('register_user', this.item)
+
+        //this.$seneca.post('aim:web,on:user,cmd:registeruser', { user: this.item, })
+
       }
       else {
         this.$store.dispatch('save_'+this.spec.ent.store_name, this.item)
