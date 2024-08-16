@@ -51,9 +51,10 @@
   </v-data-table>
   <div v-if="show.item">
     <v-toolbar flat v-if="showEditToolbar">
-<!--
+
       <v-btn outlined @click="customAction('user_reset_password')">Reset Password</v-btn>
--->
+
+
       <v-spacer />
     </v-toolbar>
 
@@ -69,7 +70,7 @@
           {{ field.popup.spec.title }} 
         </a>
         <a v-else> &zwnj; </a>
-       
+      </br>
         <v-text-field
           v-if="'string'===field.type"
           :label="field.title"
@@ -110,7 +111,7 @@
           :field="field"
           :param="{item:item}"
           ></vxg-basic-field-pick>
-
+        
         
         <v-text-field
           v-if="'datetime'===field.type"
@@ -421,7 +422,8 @@ export default {
       }
       else {
         this.$store.dispatch('save_'+this.spec.ent.store_name, this.item)
-      }
+      } 
+
       this.show.table = true
       this.show.item = false
     },
