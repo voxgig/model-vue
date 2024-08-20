@@ -70,7 +70,7 @@
           {{ field.popup.spec.title }} 
         </a>
         <a v-else> &zwnj; </a>
-      </br>
+
         <v-text-field
           v-if="'string'===field.type"
           :label="field.title"
@@ -219,6 +219,7 @@ export default {
     return {
       item: null,
       readitem: null,
+      editing: false,
       show: {
         table: true,
         item: false,
@@ -241,7 +242,7 @@ export default {
   },
 
   mounted() {
-
+    
   },
 
   async created () {
@@ -401,7 +402,7 @@ export default {
       if(false === this.spec.edit.active) { // || !this.allow('edit')) {
         return
       }
-      
+      this.editing = true;
       this.item = selitem
 
       this.readitem = {...this.item}
@@ -415,17 +416,26 @@ export default {
     },
 
     saveItem () {
+
       console.log('Saving Item: ', this.item, ' Here: ', this.spec.ent.store_name)
       // TODO, if ent is user, then register the user
-      if(this.spec.ent.store_name.includes('user')) {
-        this.$store.dispatch('register_user', this.item)
-
+      console.log(this.editing)
+      if(this.spec.ent.store_name.includes('user') ) {
+        
         //this.$seneca.post('aim:web,on:user,cmd:registeruser', { user: this.item, })
+          if(this.editing) {
+            console.log('Editing!!!')
+            this.$store.dispatch('register_user', this.item)
+            this.$store.dispatch('save_'+this.spec.ent.store_name, this.item)
+          } else {
+            this.$store.dispatch('save_'+this.spec.ent.store_name, this.item)
 
+        }
       }
-      else {
+      else
+      {
         this.$store.dispatch('save_'+this.spec.ent.store_name, this.item)
-      } 
+      }
 
       this.show.table = true
       this.show.item = false
