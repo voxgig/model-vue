@@ -105,7 +105,7 @@
           :disabled="field.readonly || !allow('edit')"
           ></v-select>
         -->
-
+        <br/>
         <vxg-basic-field-pick
           v-if="'status'===field.type"
           :field="field"
@@ -120,7 +120,7 @@
           outlined
           disabled
           ></v-text-field>
-
+        
         <vxg-basic-led
           v-if="'basicled'===field.type"
           :spec="field.spec"
