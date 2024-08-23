@@ -51,9 +51,10 @@
   </v-data-table>
   <div v-if="show.item">
     <v-toolbar flat v-if="showEditToolbar">
-<!--
+
       <v-btn outlined @click="customAction('user_reset_password')">Reset Password</v-btn>
--->
+
+
       <v-spacer />
     </v-toolbar>
 
@@ -69,7 +70,7 @@
           {{ field.popup.spec.title }} 
         </a>
         <a v-else> &zwnj; </a>
-       
+
         <v-text-field
           v-if="'string'===field.type"
           :label="field.title"
@@ -104,13 +105,13 @@
           :disabled="field.readonly || !allow('edit')"
           ></v-select>
         -->
-
+        <br/>
         <vxg-basic-field-pick
           v-if="'status'===field.type"
           :field="field"
           :param="{item:item}"
           ></vxg-basic-field-pick>
-
+        
         
         <v-text-field
           v-if="'datetime'===field.type"
@@ -119,7 +120,7 @@
           outlined
           disabled
           ></v-text-field>
-
+        
         <vxg-basic-led
           v-if="'basicled'===field.type"
           :spec="field.spec"
@@ -218,6 +219,7 @@ export default {
     return {
       item: null,
       readitem: null,
+      editing: false,
       show: {
         table: true,
         item: false,
@@ -240,7 +242,7 @@ export default {
   },
 
   mounted() {
-
+    
   },
 
   async created () {
@@ -400,7 +402,7 @@ export default {
       if(false === this.spec.edit.active) { // || !this.allow('edit')) {
         return
       }
-      
+      this.editing = true;
       this.item = selitem
 
       this.readitem = {...this.item}
@@ -414,7 +416,27 @@ export default {
     },
 
     saveItem () {
-      this.$store.dispatch('save_'+this.spec.ent.store_name, this.item)
+
+      console.log('Saving Item: ', this.item, ' Here: ', this.spec.ent.store_name)
+      // TODO, if ent is user, then register the user
+      console.log(this.editing)
+      if(this.spec.ent.store_name.includes('user') ) {
+        
+        //this.$seneca.post('aim:web,on:user,cmd:registeruser', { user: this.item, })
+          if(this.editing) {
+            console.log('Editing!!!')
+            this.$store.dispatch('register_user', this.item)
+            this.$store.dispatch('save_'+this.spec.ent.store_name, this.item)
+          } else {
+            this.$store.dispatch('save_'+this.spec.ent.store_name, this.item)
+
+        }
+      }
+      else
+      {
+        this.$store.dispatch('save_'+this.spec.ent.store_name, this.item)
+      }
+
       this.show.table = true
       this.show.item = false
     },
